@@ -91,3 +91,72 @@ Private beta with early adopters; feedback loop.
 
 **Phase 6 – Public Launch**  
 Marketing site, support, PR push.
+
+
+# Business Model
+
+### Pricing Tiers
+- Free: 2 active alerts, email only, delayed notifications.
+- Premium ($9.99/mo): unlimited alerts, instant push, calendar sync.
+- Family/Pro ($19.99–29.99/mo): multiple profiles, concierge mode.
+
+### Revenue Goals
+- Year 1: $100K ARR (~800–1,000 paying users).
+- Year 2: Expand to $250–500K ARR with Universal, cruises, and upsells.
+
+### Additional Revenue
+- Affiliate partnerships (dessert parties, hotels).
+- Upsells (priority notifications, backup-day expansions).
+
+
+# Competitive Analysis
+
+| Feature             | MouseWatcher | MouseDining | MouseAlerts |
+|---------------------|--------------|-------------|-------------|
+| Instant push        | No           | Limited     | Yes         |
+| AI setup            | No           | No          | Yes         |
+| Duplicate protection| Weak         | Mixed       | Strong      |
+| Transparency        | Limited      | Limited     | Clear badges|
+| Trip Profiles       | No           | No          | Yes         |
+| Pricing             | Per alert    | Subscription| Hybrid tiered|
+
+
+# Tech Architecture (Non-Technical)
+
+MouseAlerts runs in three layers:
+
+1. **Watcher Workers**  
+   Continuously check Disney’s reservation site for openings.
+
+2. **Database**  
+   Stores user alerts, restaurants, and notification history.
+
+3. **Notification Engine**  
+   Instantly sends push, SMS, or email with a booking link.
+
+**User Flow**
+1. User creates alert (manual or AI prompt).
+2. Worker finds a match → sends notification.
+3. User taps → Disney’s official site/app opens to complete booking.
+
+
+# Operations & Costs
+
+### MVP Stage
+- Hosting (Render/Fly): $20–$50/mo
+- Postgres/Redis: $25–$50/mo
+- Email/SMS: $25–$50/mo
+- AI calls: <$10/mo
+- Total: ~$100–$150/mo
+
+### Scaling Stage (1k–5k users)
+- Hosting + workers: $200–$400/mo
+- Notifications (SMS heavy): $200–$600/mo
+- Total: ~$400–$1,000/mo
+
+
+# Legal & Branding Notes
+
+- **Name:** MouseAlerts (descriptive, but check trademark/IP conflicts with Disney).
+- **IP Caution:** Avoid Disney characters, logos, or fonts.
+- **Compliance:** MouseAlerts only notifies, never auto-books. Users finish bookings on Disney’s official site.
